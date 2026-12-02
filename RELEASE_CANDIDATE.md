@@ -10,5 +10,6 @@
 - 交付类型：Vite 纯静态资源
 - 容器化豁免：纯静态资源，无常驻运行时、服务端、数据库或数据卷。
 - 候选状态：代码候选保持不变；本阶段仅增加验收阻断记录。
-- 验收状态：未通过，稳定 HTTPS `publication_entry_uri` 缺失。
+- 发布入口：`https://web-6fa21a8c.apps.side419.cn/legacy-snake/`，active revision 与候选提交精确匹配。
+- 验收状态：未通过，真实 Chromium 渲染三消且复核时 HTTPS 返回 404，目标结算流程不可用。
 - 回滚基线：`ca83807f4cc119754b7b776ac0c6db370b1ac682`
