@@ -37,6 +37,11 @@ function initGame() {
       finalLevel: byId('finalLevel'),
       finalWinner: byId('finalWinner'),
       finalReason: byId('finalReason'),
+      player1Nickname: byId('player1Nickname'),
+      player2Nickname: byId('player2Nickname'),
+      rankingQuery: byId('rankingQuery'),
+      settlementRanking: byId('settlementRanking'),
+      rankingEmptyState: byId('rankingEmptyState'),
     },
   });
   ui.init();

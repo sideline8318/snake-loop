@@ -1,5 +1,4 @@
 import js from '@eslint/js';
-import globals from 'globals';
 
 export default [
   {
@@ -12,8 +11,21 @@ export default [
       ecmaVersion: 2022,
       sourceType: 'module',
       globals: {
-        ...globals.browser,
-        ...globals.node,
+        document: 'readonly',
+        localStorage: 'readonly',
+        globalThis: 'readonly',
+        HTMLCanvasElement: 'readonly',
+        console: 'readonly',
+        performance: 'readonly',
+        requestAnimationFrame: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        process: 'readonly',
+        URL: 'readonly',
+        Buffer: 'readonly',
+        require: 'readonly',
+        module: 'readonly',
+        __dirname: 'readonly',
       },
     },
     rules: {

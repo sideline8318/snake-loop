@@ -26,6 +26,7 @@ body {
 }
 
 button { font: inherit; }
+input { font: inherit; }
 
 #app { width: min(100%, 940px); margin: 0 auto; }
 
@@ -63,6 +64,10 @@ button { font: inherit; }
 .overlay.hidden { display: none; }
 .overlay:not(.hidden) { display: flex; }
 .panel { width: min(100%, 470px); border: 1px solid rgba(244,241,232,0.16); border-radius: 16px; padding: clamp(24px, 5vw, 42px); background: rgba(23,28,25,0.94); box-shadow: 0 25px 80px rgba(0,0,0,0.35); text-align: center; }
+.nickname-fields { display: grid; grid-template-columns: auto 1fr; gap: 9px 12px; align-items: center; margin-top: 18px; text-align: left; }
+.nickname-fields label, .settlement label { color: var(--muted); font-size: 0.76rem; font-weight: 700; }
+.nickname-fields input, .settlement input { width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; color: var(--ink); background: rgba(255,255,255,0.06); outline: none; }
+.nickname-fields input:focus, .settlement input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(169,230,109,0.1); }
 .panel h2 { margin: 9px 0 15px; font-size: clamp(1.6rem, 5vw, 2.4rem); letter-spacing: -0.04em; }
 .final-reason { margin: -4px 0 18px; color: var(--pink); font-size: 0.82rem; font-weight: 800; letter-spacing: 0.08em; }
 .panel p:not(.panel-kicker):not(.key-hint) { color: var(--muted); font-size: 0.94rem; line-height: 1.7; }
@@ -72,6 +77,15 @@ button { font: inherit; }
 .result-row strong { margin-left: 4px; color: var(--ink); font-size: 1.4rem; }
 .record { margin-top: 16px; color: var(--gold); font-weight: 800; }
 .record.hidden { display: none; }
+.settlement { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 18px; text-align: left; }
+.settlement h3 { margin-bottom: 12px; font-size: 1rem; }
+.settlement label { display: block; margin-bottom: 6px; }
+.ranking-list { display: grid; gap: 7px; margin-top: 12px; list-style: none; }
+.ranking-row { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; border-radius: 9px; padding: 9px 11px; background: rgba(255,255,255,0.05); }
+.ranking-position, .ranking-score { color: var(--muted); font-size: 0.76rem; }
+.ranking-nickname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ranking-empty { margin-top: 13px; text-align: center; }
+.ranking-empty.hidden { display: none; }
 .footer { margin-top: 15px; color: rgba(244,241,232,0.35); font-size: 0.7rem; letter-spacing: 0.12em; text-align: center; }
 
 @media (min-width: 720px) {

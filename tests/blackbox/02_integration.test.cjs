@@ -60,6 +60,11 @@ test('legacy snake page loads with all required controls and workflow markers', 
       'menuScreen',
       'gameOverModal',
       'recordBadge',
+      'player1Nickname',
+      'player2Nickname',
+      'rankingQuery',
+      'settlementRanking',
+      'rankingEmptyState',
     ]) assert.ok(document.getElementById(id), 'missing #' + id);
     assert.ok(document.getElementById('gameCanvas') instanceof dom.window.HTMLCanvasElement);
     assert.match(document.title, /Web版多用户同屏贪吃蛇大战 · postdeploy 893a5b1f/);
@@ -68,8 +73,49 @@ test('legacy snake page loads with all required controls and workflow markers', 
       document
         .querySelector('meta[name="workflow-marker"]')
         .getAttribute('content'),
-      /Web版多用户同屏贪吃蛇大战 · postdeploy 893a5b1f/
+      /结算排名昵称定位 \| workflow c1c758ea-35b8-474f-843b-d4c6f72cd052/
     );
+  } finally {
+    dom.window.close();
+  }
+});
+
+test('settlement nickname filter preserves real score and original rank', async () => {
+  const dom = await openSnake();
+  try {
+    const d = doc(dom);
+    d.getElementById('player1Nickname').value = 'ALISON';
+    d.getElementById('player2Nickname').value = 'Alice';
+    d.getElementById('playBtn').click();
+
+    const ended = await waitFor(() => d.getElementById('gameOverModal').classList.contains('show'), {
+      timeout: 5000,
+    });
+    assert.equal(ended, true, 'real game loop must reach settlement');
+
+    const fullRows = [...d.querySelectorAll('#settlementRanking .ranking-row')];
+    assert.equal(fullRows.length, 2);
+    assert.match(fullRows[0].textContent, /第 1 名/);
+    assert.match(fullRows[0].textContent, /ALISON/);
+    assert.match(fullRows[0].textContent, /0 分/);
+    assert.match(fullRows[1].textContent, /第 1 名/);
+    assert.match(fullRows[1].textContent, /Alice/);
+
+    const query = d.getElementById('rankingQuery');
+    query.value = 'lice';
+    query.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+    const filteredRows = [...d.querySelectorAll('#settlementRanking .ranking-row')];
+    assert.equal(filteredRows.length, 1);
+    assert.match(filteredRows[0].textContent, /第 1 名Alice0 分/);
+
+    query.value = '100';
+    query.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+    assert.equal(d.querySelectorAll('#settlementRanking .ranking-row').length, 0);
+    assert.equal(d.getElementById('rankingEmptyState').textContent, '未找到匹配玩家');
+
+    query.value = '';
+    query.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+    assert.equal(d.querySelectorAll('#settlementRanking .ranking-row').length, 2);
   } finally {
     dom.window.close();
   }

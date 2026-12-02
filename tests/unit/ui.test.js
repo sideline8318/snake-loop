@@ -17,6 +17,9 @@ function classListSpy() {
     remove(name) {
       calls.push(['remove', name]);
     },
+    toggle(name, force) {
+      calls.push(['toggle', name, force]);
+    },
   };
 }
 
@@ -35,6 +38,11 @@ function makeDomStub() {
     finalScore: { textContent: '0' },
     finalLevel: { textContent: '1' },
     finalReason: { textContent: '' },
+    player1Nickname: { value: '玩家 1' },
+    player2Nickname: { value: '玩家 2' },
+    rankingQuery: { value: '', addEventListener() {} },
+    settlementRanking: document.createElement('ol'),
+    rankingEmptyState: { textContent: '', classList: classListSpy() },
   };
 }
 
@@ -90,6 +98,38 @@ describe('UI game-over flow [regression for bug B: finalScore/finalLevel wired i
     expect(dom.gameOverModal.classList.calls).toContainEqual(['add', 'hidden']);
     expect(dom.menuScreen.classList.calls).toContainEqual(['add', 'hidden']);
     expect(dom.pauseBtn.textContent).toBe('暂停');
+  });
+
+  it('captures nicknames and filters the frozen ranking without changing original rank', () => {
+    const engine = new Engine();
+    const dom = makeDomStub();
+    dom.player1Nickname.value = '  ALISON  ';
+    dom.player2Nickname.value = 'Alice';
+    const ui = new UI({ engine, dom });
+
+    ui.startGame();
+    engine.scores = { player1: 100, player2: 80 };
+    engine.score = 180;
+    ui.onGameOver();
+
+    expect(ui.players).toEqual({ player1: 'ALISON', player2: 'Alice' });
+    expect(dom.settlementRanking.children).toHaveLength(2);
+    expect(dom.settlementRanking.children[1].textContent).toContain('第 2 名');
+    expect(dom.settlementRanking.children[1].textContent).toContain('Alice');
+
+    ui.rankingQuery = 'lice';
+    ui.renderSettlementRanking();
+    expect(dom.settlementRanking.children).toHaveLength(1);
+    expect(dom.settlementRanking.textContent).toContain('第 2 名Alice80 分');
+
+    ui.rankingQuery = 'missing';
+    ui.renderSettlementRanking();
+    expect(dom.settlementRanking.children).toHaveLength(0);
+    expect(dom.rankingEmptyState.textContent).toBe('未找到匹配玩家');
+
+    ui.rankingQuery = '';
+    ui.renderSettlementRanking();
+    expect(dom.settlementRanking.children).toHaveLength(2);
   });
 
   it('togglePause and restart drive scene transitions', () => {
