@@ -11,6 +11,16 @@ test('真实对局结算支持昵称筛选、空态、清空与重开', async ({
   await page.getByLabel('玩家 2 昵称').fill('Alice');
   await page.getByRole('button', { name: '开始游戏' }).click();
 
+  const player1Score = page.locator('#player1Score');
+  await expect(player1Score).toHaveText('10', { timeout: 2_000 });
+  await page.keyboard.press('ArrowUp');
+  await page.waitForTimeout(150);
+  await page.keyboard.press('ArrowLeft');
+  await page.screenshot({
+    path: testInfo.outputPath('direction-input-after-real-score.png'),
+    fullPage: true,
+  });
+
   const modal = page.getByRole('dialog', { name: '游戏结束' });
   await expect(modal).toBeVisible({ timeout: 5_000 });
 
@@ -47,7 +57,7 @@ test('真实对局结算支持昵称筛选、空态、清空与重开', async ({
   await expect(rows.nth(1)).toContainText('第 2 名Alice0 分');
 
   await page.screenshot({
-    path: testInfo.outputPath('settlement-ranking.png'),
+    path: testInfo.outputPath('settlement-ranking-after-filter-reset.png'),
     fullPage: true,
   });
   await testInfo.attach('验收结果', {
@@ -55,7 +65,8 @@ test('真实对局结算支持昵称筛选、空态、清空与重开', async ({
       workflowId: 'c1c758ea-35b8-474f-843b-d4c6f72cd052',
       player1: { nickname: 'ALISON', score: 10, originalRank: 1 },
       player2: { nickname: 'Alice', score: 0, originalRank: 2 },
-      path: '真实昵称输入 -> 真实吃食计分 -> 真实撞墙 -> 结算筛选 -> 清空 -> 重开',
+      actions: ['keyboard:ArrowUp', 'keyboard:ArrowLeft'],
+      path: '真实昵称输入 -> 真实吃食计分 -> 真实键盘方向输入 -> 真实碰撞结束 -> 结算筛选 -> 清空 -> 重开',
     }, null, 2),
     contentType: 'application/json',
   });
