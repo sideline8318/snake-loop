@@ -16,10 +16,13 @@
     "pretest": "node scripts/ensure-rollup-wasm.cjs",
     "test": "vitest run",
     "test:e2e": "node --test tests/blackbox/*.test.cjs",
+    "pretest:browser": "npm run build",
+    "test:browser": "playwright test",
     "three-match": "vite build --config vite.three-match.config.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
+    "@playwright/test": "1.65.2",
     "@rollup/wasm-node": "^4.63.1",
     "eslint": "^9.17.0",
     "globals": "^15.14.0",
