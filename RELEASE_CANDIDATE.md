@@ -10,6 +10,8 @@
 - 交付类型：Vite 纯静态资源
 - 容器化豁免：纯静态资源，无常驻运行时、服务端、数据库或数据卷。
 - 源码状态：本阶段未修改应用源码，仅更新验收报告和 release candidate 元数据。
-- publication_entry_uri：`https://web-6fa21a8c.apps.side419.cn/legacy-snake/`。
-- 验收状态：稳定功能入口与发布根均返回 HTTP 404，唯一必选验收标准未通过。
+- publication_entry_uri：`https://web-6fa21a8c.apps.side419.cn/`。
+- publication 状态：revision 8 active，精确绑定上游提交 `3a0e7430ae75745fef3c7732f0c9d968b279f316` 和父 release candidate。
+- 验收状态：四档真实 headed Chromium 完成昵称、10:0 计分、方向输入、碰撞、大小写与空白规范化筛选、空态、清空恢复、原名次保持和重开，唯一必选验收标准通过。
+- 验收证据包 SHA-256：`d4992a166977df64edf05f94dfea2fe927f8c45383c4918bef6f0bb2b6392206`。
 - 回滚基线：`3a0e7430ae75745fef3c7732f0c9d968b279f316`
