@@ -6,7 +6,7 @@ test('真实对局结算支持昵称筛选、空态、清空与重开', async ({
     Math.random = () => values.shift() ?? 0;
   });
 
-  await page.goto('/legacy-snake/');
+  await page.goto('/');
   await page.getByLabel('玩家 1 昵称').fill('ALISON');
   await page.getByLabel('玩家 2 昵称').fill('Alice');
   await page.getByRole('button', { name: '开始游戏' }).click();

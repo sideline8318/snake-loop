@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Web版多用户同屏贪吃蛇大战，支持双人方向控制、计分、碰撞结束与重新开始" />
-  <meta name="workflow-marker" content="Web版多用户同屏贪吃蛇大战 | workflow b8c4ef49-941e-4c96-b8b9-d508773e89de" />
-  <meta name="workflow-id" content="b8c4ef49-941e-4c96-b8b9-d508773e89de" />
-  <meta name="workflow-release" content="development.work.1" />
+  <meta name="description" content="Web 端多人同屏贪吃蛇大战" />
+  <meta name="workflow-marker" content="结算排名昵称定位 | workflow c1c758ea-35b8-474f-843b-d4c6f72cd052" />
+  <meta name="workflow-id" content="82cd3989-8762-4d92-9ad5-8f0218ce2863" />
+  <meta name="workflow-marker-current" content="Web版多用户同屏贪吃蛇大战" />
   <title>Web版多用户同屏贪吃蛇大战</title>
   <link rel="stylesheet" href="/src/styles/style.css" />
 </head>
@@ -50,7 +50,13 @@
         <div class="panel">
           <p class="panel-kicker">TWO SNAKES. ONE ARENA.</p>
           <h2>准备开战</h2>
-          <p>玩家 1 使用方向键或上方控制盘，玩家 2 使用 WASD 或下方控制盘。吃到能量点获得分数，撞墙、撞身或相撞都会结束比赛。</p>
+          <p>玩家 1 使用方向键或下方控制盘，玩家 2 使用 WASD。吃到能量点获得分数，撞墙、撞身或相撞都会结束比赛。</p>
+          <div class="nickname-fields">
+            <label for="player1Nickname">玩家 1 昵称</label>
+            <input id="player1Nickname" type="text" value="玩家 1" maxlength="24" autocomplete="off" />
+            <label for="player2Nickname">玩家 2 昵称</label>
+            <input id="player2Nickname" type="text" value="玩家 2" maxlength="24" autocomplete="off" />
+          </div>
           <p class="key-hint">SPACE 暂停 · R 重新开始</p>
           <button id="playBtn" class="btn primary" type="button">开始游戏</button>
         </div>
@@ -65,6 +71,13 @@
             <span>得分 <strong id="finalScore">0</strong></span>
             <span>等级 <strong id="finalLevel">1</strong></span>
           </div>
+          <section class="settlement" aria-labelledby="settlementTitle">
+            <h3 id="settlementTitle">本局排名</h3>
+            <label for="rankingQuery">按昵称查找</label>
+            <input id="rankingQuery" type="search" placeholder="输入昵称片段" autocomplete="off" />
+            <ol id="settlementRanking" class="ranking-list"></ol>
+            <p id="rankingEmptyState" class="ranking-empty hidden" role="status" aria-live="polite">暂无排名</p>
+          </section>
           <p id="recordBadge" class="record hidden">新纪录！</p>
           <button id="playAgainBtn" class="btn primary" type="button">再玩一次</button>
         </div>

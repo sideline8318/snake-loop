@@ -38,13 +38,11 @@ function doc(dom) {
   return dom.window.document;
 }
 
-// The snake game now lives off the release root at /legacy-snake/;
-// integration tests exercise it through that page while the root serves three-match.
 function openSnake(extra = {}) {
-  return createGameWindow({ base: BASE, page: 'legacy-snake/index.html', ...extra });
+  return createGameWindow({ base: BASE, page: 'index.html', ...extra });
 }
 
-test('legacy snake page loads with all required controls and workflow markers', async () => {
+test('snake release root loads with all required controls and workflow markers', async () => {
   const dom = await openSnake();
   try {
     const { document } = dom.window;
@@ -67,7 +65,7 @@ test('legacy snake page loads with all required controls and workflow markers', 
       'rankingEmptyState',
     ]) assert.ok(document.getElementById(id), 'missing #' + id);
     assert.ok(document.getElementById('gameCanvas') instanceof dom.window.HTMLCanvasElement);
-    assert.match(document.title, /Web版多用户同屏贪吃蛇大战 · postdeploy 893a5b1f/);
+    assert.match(document.title, /Web版多用户同屏贪吃蛇大战/);
     assert.match(document.querySelector('footer').textContent, /snake-loop-competition/);
     assert.match(
       document
