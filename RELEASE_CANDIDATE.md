@@ -1,13 +1,14 @@
-# Release Candidate
+# Release Candidate：验收登记
 
-- Activity ID：`15e138ef-f3bd-461b-a445-35bd1581243a`
-- 输入清单 SHA-256：`9313b62296f2e4110af8b1364e354028c0689369a05da4d4f2681155a8556cb2`
-- 父制品 SHA-256：`20cff23dac5d4bd6d3c2538220c5cf8f8d6f1865aee0da1e1d52e9a957aa0792`
-- 源码基线提交：`66543dacf485a0b70595cd60f886f6d4033e8f40`
-- 使用 skill：无。当前实际可用 skill 仅 `customize-opencode`，与部署职责无关。
-- 构建命令：`npm run build`
+- Activity ID：`56a26bec-fdd3-472e-8ad4-8dfaa4f0a43b`
+- 输入清单 SHA-256：`04c56a77967486731cadebd3fe26d2aff6f000ca1238fba5bfec52db7f345dac`
+- 父 release candidate SHA-256：`5a278dbe277c06ea58258f7b2fc877a907b1d945e642104ed260d3e8204bc4ac`
+- 被验收源码提交：`ca83807f4cc119754b7b776ac0c6db370b1ac682`
+- 验收记录提交：由本阶段 artifact manifest 登记推送后的远程 HEAD。
+- 使用 skill：无。当前实际可用 skill 仅 `customize-opencode`，与验收职责无关。
 - 构建输出：`dist/`
 - 交付类型：Vite 纯静态资源
 - 容器化豁免：纯静态资源，无常驻运行时、服务端、数据库或数据卷。
-- 健康检查：`/` 与 `/legacy-snake/` 均返回 HTTP 200。
-- 回滚基线：`66543dacf485a0b70595cd60f886f6d4033e8f40`
+- 候选状态：代码候选保持不变；本阶段仅增加验收阻断记录。
+- 验收状态：未通过，稳定 HTTPS `publication_entry_uri` 缺失。
+- 回滚基线：`ca83807f4cc119754b7b776ac0c6db370b1ac682`
