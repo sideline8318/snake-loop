@@ -1,45 +1,55 @@
-# 部署记录 — 消消乐 · 3D 三消（部署阶段 deployment.work.1）
+# 部署记录：结算排名昵称定位体验
 
-- activity_id: 68912457-59d7-4c6f-9aeb-ddd9e36f8a81
-- activity_key: deployment.work.1
-- stage_run_id: b6d2224f-ace1-46bc-8b45-293214ec6140
-- workflow_id: 7cc101c5-927c-49c2-affe-230fd2effb6d
-- input_manifest_sha256: 23e63353b03a62132466322bd08fded42a8677a1a8aca6691d4c20992a5a5bc8
-- parent_release_candidate_sha256: a7c0ae910f5191e1e740920f747697084dad9d8be21c2f14429c79ad118a8e12
-- parent_release_candidate_git_commit: 51526a05f69ccaadee24c3941edc7eb064b4c6f7
-- parent_test_report_sha256: 741c7ec02679e5286fd009b7a0c9bfa26f82607172800b9753e929e8387888f5
-- deployment_target: Vite production build（静态服务根 /）
-- deployment_bind: 0.0.0.0:4173
-- deployment_port: 4173
-- platform_preview_url: http://preview.mcode.side419.cn:30104/
-- platform_preview_root: http://preview.mcode.side419.cn:30104/
-- platform_https_probe: FAIL; request_preview 返回地址转换 HTTPS 后 Runner 探测返回 OpenSSL `wrong version number`（平台代理在该端口提供明文），HTTP 入口 200 且内容正确（沿用上游 open_risk R-04，非本轮新增）
-- health_check: PASS; 生产预览 `/` HTTP 200，`<title>` 为「消消乐 · 3D 三消」，「贪吃蛇」出现 0 次；`/assets/threeMatch-Bwqb6rX7.js`、`/assets/threeMatch-i5Vbh66S.css` 均 HTTP 200；`/three-match/` 与 `/legacy-snake/` 均 HTTP 200
-- rollback_handle: `git revert <release_candidate_git_commit>`；如需回退到上一可用版本，`git reset --hard 51526a05f69ccaadee24c3941edc7eb064b4c6f7 && npm ci && npm run build && npm run preview`
-- build: PASS; `npm run build`（Vite 6.4.3，default 10 模块 + three-match 13 模块），单一命令自洽产出发布根
-- lint: PASS; `npm run lint`（exit 0）
-- typecheck: PASS; `npm run typecheck`（exit 0）
-- unit_tests: PASS; vitest 5 files / 61 tests
-- blackbox_tests: PASS; node:test 50 tests
-- git_commit_pushed: PASS; 提交已推送至 origin 工作分支，远程 HEAD 由 51526a05 前进至本阶段新提交
-- git_remote_head: 见本阶段 release_candidate git_commit_sha
+- Activity ID：`15e138ef-f3bd-461b-a445-35bd1581243a`
+- Activity Key：`deployment.work.1`
+- Stage Run ID：`d8a5fbac-98ad-4425-bc2d-b5f912ddd691`
+- Workflow ID：`c1c758ea-35b8-474f-843b-d4c6f72cd052`
+- 输入清单 SHA-256：`9313b62296f2e4110af8b1364e354028c0689369a05da4d4f2681155a8556cb2`
+- 上游 release candidate SHA-256：`20cff23dac5d4bd6d3c2538220c5cf8f8d6f1865aee0da1e1d52e9a957aa0792`
+- 上游 test report SHA-256：`f6a3bc0a18d825efd9ecab1cdb4be34458f6d7122dd0bc8e04cb9acfb68c0e61`
+- 被测上游 Git 提交：`66543dacf485a0b70595cd60f886f6d4033e8f40`
+- 使用 skill：无。当前实际可用 skill 仅 `customize-opencode`，与部署职责无关。
 
-## 发布根排他性
+## 部署结论
 
-- 静态服务根 `/` 返回唯一默认文档 dist/index.html，标题「消消乐 · 3D 三消」，正文「贪吃蛇」0 次。
-- dist 根目录仅一个 index.html；dist/legacy-snake/index.html 承载历史贪吃蛇页面，位于非根子路径，不占用发布根默认文档。
+本阶段产出可部署的 Vite 纯静态资源并推送工作分支，外部流程可从该分支执行 `npm run build` 后托管 `dist/`。Loop 内未触发项目流水线，也未连接目标机器。
 
-## 部署产物身份（deployed_artifact_sha256）
+容器化豁免：交付物为 `dist/` 纯静态资源，无常驻应用运行时、服务端、数据库或数据卷，符合纯静态资源豁免条件。
 
-| 文件 | byte_size | sha256 |
-| --- | --- | --- |
-| dist/index.html | 2659 | 6812c6340e3a0087055717f6226908ae14ba91147be8ab92d8b13b3559981cd6 |
-| dist/assets/threeMatch-Bwqb6rX7.js | 493063 | 7f6e7a392c7d1f7a55561fc1546a48ab0a25ea51d9ca33c688dffe011ba978c9 |
-| dist/assets/threeMatch-i5Vbh66S.css | 4150 | fff67ee6204fb04ef0c18606fa907cabee81660b94ffa6cf02928190e4f7a8dd |
-| dist/assets/legacySnake-B1fTUtnu.js | 11126 | 3fc98947035e08d7f458e4308469b4216fff6ea91828fc4c16bb0f8d16ede1bb |
-| dist/assets/legacySnake-DgKMJGDq.css | 4939 | 8ee30570518c10a07f2a4015ba4631e969419cc9c0bf875e523f50611cb696d4 |
+## 部署说明定位
 
-## 已知限制与风险
+实际读取的部署说明和配置：
 
-- R-04（低）平台预览代理 HTTPS 变体返回 `wrong version number`（沿用上游 open_risk），HTTP 预览入口可用且内容正确。
-- 沙箱无 GPU/真实浏览器，three.js WebGL 像素渲染需真实浏览器最终确认；逻辑与交互层已由单测与黑盒事件链覆盖。
+- `README.md`：声明使用 `npm run build` 生成 `dist/`，通过 `npm run preview` 在 `0.0.0.0:4173` 验证。
+- `package.json`：声明 Vite 构建、测试和生产预览命令。
+- `vite.config.js`：声明静态构建目录、资源目录、开发服务监听和 allowed hosts。
+- `DEPLOYMENT_RECORD.md`：读取并替换了历史活动部署记录。
+
+检索范围包括仓库根目录、`.github/workflows/`、文件名匹配 `README*`、`DEPLOY*`、`deploy*`、`Dockerfile*`、`docker-compose*`、`netlify.toml`、`vercel.json` 的路径。未找到项目部署说明中声明的流水线地址或目标机器，部署目标留空；触发方式仅能确定为外部或人工从工作分支执行构建并托管 `dist/`。
+
+## 质量与健康检查
+
+- `npm run lint`：通过。
+- `npm run typecheck`：通过。
+- `npm run build`：通过，Vite 6.0.5 生成纯静态资源。
+- `npm test`：通过，6 个测试文件、65 项测试。
+- `npm run test:e2e`：通过，51 项黑盒测试。
+- `npm run test:browser`：通过，1 项真实 Chromium 用户路径验收。
+- `curl http://127.0.0.1:4173/`：HTTP 200，页面标题为“消消乐 · 3D 三消”。
+- `curl http://127.0.0.1:4173/legacy-snake/`：HTTP 200，包含“Web版多用户同屏贪吃蛇大战”工作流标记。
+- tested artifact digest：上游测试报告与 release candidate 均指向 Git 提交 `66543dacf485a0b70595cd60f886f6d4033e8f40`，本阶段从该提交构建并验证。
+
+## 部署文件
+
+| 文件 | byte_size | SHA-256 |
+| --- | ---: | --- |
+| `dist/index.html` | 2708 | `eec5d520180c94885f8b72ed49d5c33e09a7d60a2d24224c81fb1a9bcc90f075` |
+| `dist/assets/threeMatch-0KnEVs3N.js` | 493064 | `28d10cfd0d3c8db0c8d963e2f06cb97004b90c83f24e3376f8c0e64009889a69` |
+| `dist/assets/threeMatch-Cd_T---K.css` | 4152 | `e8ed662f91d3dcaaae5ff008968e5cfdbb52f6d698a0ccf6892e1a30822d9ade` |
+| `dist/legacy-snake/index.html` | 5838 | `d5e8e792cab8957fe00b9a374b0fba13d513ffb063819889f04199721f0d68a3` |
+| `dist/assets/legacySnake-ZiChKJvN.js` | 13408 | `9cc47a6dd7c7bdad056d8a8b488027bb012707eb1ca3b098170d65c3d3291982` |
+| `dist/assets/legacySnake-Dc7l6un2.css` | 6079 | `e89ae6007adc7d82b47d3393c5e9a87daeb019994819fa1c33af909bf194b824` |
+
+## 回滚句柄
+
+本阶段提交的父提交为 `66543dacf485a0b70595cd60f886f6d4033e8f40`。回滚时对本阶段部署记录提交执行 `git revert <本阶段 release_candidate git_commit_sha>`，随后重新执行 `npm run build` 并由外部部署流程托管新生成的 `dist/`。
